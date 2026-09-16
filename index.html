@@ -265,7 +265,7 @@
     async function loadGallery() {
       const container = document.getElementById('g-con');
       try {
-        const res = await fetch("https://api.github.com/repos/Funkoff-Team/ringsofhell-funnybusiness/contents/assets/gallery");
+        const res = await fetch("https://api.github.com/repos/Funkoff-Team/ringsofhell/contents/assets/gallery");
         const files = await res.json();
         
         let galleryImages = '';
