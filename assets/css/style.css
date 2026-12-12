@@ -24,8 +24,7 @@ body {
 
 #bg, body::after { position: fixed; inset: 0; pointer-events: none; }
 #bg { background: url("https://raw.githubusercontent.com/Funkoff-Team/Rings-Of-Hell-Source-Code/main/content/RingsOfBallz/images/menus/freeplay/stages/bloodnight.png") center/cover; z-index: -2; }
-body::after { content: ''; background: radial-gradient(circle at 50% 25%, #0001, rgba(5,0,2,.78) 85%), repeating-linear-gradient(0deg, #0003 0 2px, transparent 2px 4px); z-index: -1; }
-body.no-scanlines::after { background: radial-gradient(circle at 50% 25%, #0001, rgba(5,0,2,.78) 85%); }
+body::after { content: ''; background: radial-gradient(circle at 50% 25%, #0001, rgba(5,0,2,.78) 85%); z-index: -1; }
 
 a:link { color: #ff4d61; text-decoration: none; }
 a:visited { color: #d9384a; text-decoration: none; }
@@ -33,7 +32,7 @@ a:hover { color: #fff; text-shadow: 0 0 8px #ff2a3f; }
 a:active { color: #fa3; }
 
 section { min-height: 100vh; display: flex; flex-direction: column; align-items: center; position: relative; z-index: 1; padding: 6vh 20px 20px; }
-#info, #feedback { min-height: auto; padding-top: 20px; padding-bottom: 30px; }
+#info { min-height: auto; padding-top: 20px; padding-bottom: 30px; }
 
 .site-header { display: flex; justify-content: center; width: 100%; }
 .logo-link { display: inline-block; }
@@ -126,18 +125,20 @@ s, del { color: #888; text-decoration: line-through; }
 ins { color: #45b39d; text-decoration: none; border-bottom: 1px dashed #45b39d; }
 
 .clearfix::after { content: ""; display: table; clear: both; }
-.layout-split { margin-bottom: 16px; }
+.layout-split { margin-bottom: 0; }
 .layout-main { float: left; width: calc(100% - 245px); padding-right: 14px; }
 .layout-aside { float: right; width: 235px; border-style: dashed; border-color: #8e101d; padding: 12px; }
-.aside-text { font-size: .44rem; line-height: 1.9; margin-bottom: 10px; }
+.aside-text { font-size: .44rem; line-height: 1.9; margin-bottom: 0; }
 
 @media (max-width: 760px) {
-  .layout-main, .layout-aside { float: none; width: 100%; padding-right: 0; margin-bottom: 14px; }
+  .layout-main, .layout-aside { float: none; width: 100%; padding-right: 0; }
+  .layout-main { margin-bottom: 14px; }
 }
 
 .grid { display: grid; gap: 10px; }
 .grid-info { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); margin-bottom: 18px; }
 .grid-credits { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-bottom: 20px; }
+.layout-main .grid-credits { margin-bottom: 0; }
 .grid-gallery { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 14px; padding: 12px; background: rgba(14,2,5,.6); border: 1px solid #3d050a; max-height: 460px; overflow: auto; }
 
 .box { background: rgba(30,2,8,.6); border: 1px solid #5a0910; padding: 8px 10px; font-size: .46rem; line-height: 1.6; }
@@ -161,33 +162,10 @@ ins { color: #45b39d; text-decoration: none; border-bottom: 1px dashed #45b39d; 
 .c-guest { color: #e67e22 !important; text-shadow: 0 0 5px rgba(230,126,34,0.4); }
 .c-beta { color: #c27c0e !important; text-shadow: 0 0 5px rgba(194,124,14,0.4); }
 
-.structure-box { padding: 14px 18px; margin-bottom: 18px; }
-.nested-ol { list-style-type: upper-roman; padding-left: 22px; font-size: .48rem; line-height: 2; color: #eee; }
-.nested-ul-square { list-style-type: square; padding-left: 20px; margin: 4px 0; color: #ccc; }
-.nested-ul-circle { list-style-type: circle; padding-left: 20px; margin: 4px 0; color: #aaa; }
-.nested-ol-alpha { list-style-type: lower-alpha; padding-left: 20px; margin: 4px 0; color: #ff8090; }
-
-.table-scroll { overflow-x: auto; margin-bottom: 10px; border: 1px solid #5a0910; }
-.retro-table { width: 100%; border-collapse: collapse; font-size: .44rem; text-align: left; }
-.retro-table caption { padding: 10px; background: rgba(35, 4, 9, 0.9); color: #fa3; border-bottom: 1px solid #5a0910; text-align: left; }
-.retro-table th, .retro-table td { padding: 9px 10px; border: 1px solid #3d050a; line-height: 1.5; }
-.retro-table thead th { background: #4a060d; color: #fff; text-transform: uppercase; }
-.retro-table tbody tr:nth-child(even) { background: rgba(25, 2, 6, 0.65); }
-.retro-table tbody tr:hover { background: rgba(90, 9, 16, 0.45); }
-.retro-table tfoot td { background: rgba(35, 4, 9, 0.9); color: #ccc; }
-
 .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; align-items: center; }
 .status-line { font-size: .44rem; color: #fa3; margin-bottom: 12px; line-height: 1.5; }
 
-.retro-fieldset { border: 1px solid #660a13; padding: 14px; margin-bottom: 14px; background: rgba(14, 2, 5, 0.65); }
-.retro-fieldset legend { padding: 0 8px; color: #fa3; font-size: .5rem; }
-.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
-.form-group { display: flex; flex-direction: column; gap: 6px; font-size: .44rem; color: #ccc; }
-.form-group.full-width { margin-top: 12px; }
-.group-title { color: #ff8090; margin-bottom: 2px; }
-.inline-opt { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; line-height: 1.6; }
-
-.retro-input, .retro-select, .retro-textarea {
+.retro-input, .retro-select {
   background: rgba(11, 2, 4, 0.95);
   border: 1px solid #750813;
   color: #fff;
@@ -196,14 +174,10 @@ ins { color: #45b39d; text-decoration: none; border-bottom: 1px dashed #45b39d; 
   padding: 9px 10px;
   outline: none;
 }
-.retro-input:focus, .retro-select:focus, .retro-textarea:focus {
+.retro-input:focus, .retro-select:focus {
   border-color: #ff2a3f;
   box-shadow: 0 0 10px rgba(255, 42, 63, 0.45);
 }
-.retro-color { width: 60px; height: 32px; background: #0b0204; border: 1px solid #750813; cursor: pointer; }
-.form-actions { display: flex; gap: 10px; margin-bottom: 14px; }
-.form-actions .btn-back { margin-top: 0; }
-.feedback-result:empty { display: none; }
 
 .g-item { aspect-ratio: 1; border: 2px solid #5a0910; overflow: hidden; cursor: pointer; transition: 0.3s; background: #000; position: relative; }
 .g-item::before { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 0.3rem; color: #555; z-index: 0; }
