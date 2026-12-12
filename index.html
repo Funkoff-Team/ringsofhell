@@ -57,15 +57,16 @@
           <div class="toolbar">
             <input type="search" id="credit-search" class="retro-input" placeholder="Search member or role..." oninput="filterCredits()">
             <select id="credit-role" class="retro-select" onchange="filterCredits()">
-              <option value="all">All Roles</option>
-              <option value="c-owner">Owners / Co-Owners</option>
-              <option value="c-artist">Artists / Animators</option>
-              <option value="c-coder">Programmers</option>
-              <option value="c-charter">Charters</option>
-              <option value="c-composer">Composers</option>
-              <option value="c-beta">Beta Testers</option>
-              <option value="c-guest">Guests</option>
-            </select>
+  <option value="all">All Roles</option>
+  <option value="c-owner">Owners / Co-Owners</option>
+  <option value="c-artist">Artists / Animators</option>
+  <option value="c-coder">Programmers</option>
+  <option value="c-charter">Charters</option>
+  <option value="c-composer">Composers</option>
+  <option value="c-va">Voice Actors</option>
+  <option value="c-beta">Beta Testers</option>
+  <option value="c-guest">Guests</option>
+</select>
             <button type="button" class="btn btn-sm" onclick="highlightOwners()">Highlight Leads</button>
           </div>
           <div class="grid grid-credits" id="c-con"></div>
