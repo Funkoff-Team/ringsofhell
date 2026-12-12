@@ -179,17 +179,11 @@ const loadGallery = async () => {
 
 const renderCredits = (list) => {
   const container = document.getElementById("c-con");
-  const stats = document.getElementById("credits-stats");
   if (!container) return;
 
   container.innerHTML = list
     .map(({ n, r, c }) => `<div class="c-item"><b class="${c || ""}">${n}</b><span>${r}</span></div>`)
     .join("");
-
-  if (stats) {
-    const ownerCount = list.reduce((acc, member) => (member.c === "c-owner" ? acc + 1 : acc), 0);
-    stats.textContent = `Showing ${list.length} of ${credits.length} team members (Owners/Leads in view: ${ownerCount})`;
-  }
 };
 
 const filterCredits = () => {
