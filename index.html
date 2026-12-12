@@ -2,374 +2,321 @@
 <html lang="en-US">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Friday Night Funkin': Rings Of Hell</title>
   <link rel="icon" href="https://raw.githubusercontent.com/Funkoff-Team/Rings-Of-Hell-Source-Code/main/projFiles/icon/64.png">
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { background: #0b0204; color: #fff; font-family: 'Press Start 2P', monospace; scroll-behavior: smooth; }
-    
-    #bg, body::after { position: fixed; inset: 0; pointer-events: none; }
-    #bg { background: url("https://raw.githubusercontent.com/Funkoff-Team/Rings-Of-Hell-Source-Code/main/content/RingsOfBallz/images/menus/freeplay/stages/bloodnight.png") center/cover; z-index: -2; }
-    body::after { content: ''; background: radial-gradient(circle at 50% 25%, #0001, rgba(5,0,2,.78) 85%), repeating-linear-gradient(0deg, #0003 0 2px, transparent 2px 4px); z-index: -1; }
-
-    section { min-height: 100vh; display: flex; flex-direction: column; align-items: center; position: relative; z-index: 1; padding: 6vh 20px 20px; }
-    
-    .logo { position: relative; width: 390px; max-width: 96vw; height: 290px; margin-bottom: 20px; flex-shrink: 0; }
-    .logo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-    .logo .ring { z-index: 2; filter: drop-shadow(0 0 25px rgba(255,120,0,.55)) drop-shadow(0 0 45px rgba(209,17,36,.45)); }
-    .logo .let { filter: drop-shadow(0 4px 10px #000) drop-shadow(0 0 12px rgba(255,120,0,.7)); transform: scale(1.1) translate(-8px, -4px); }
-    
-    .screen { display: none; width: 100%; flex-direction: column; align-items: center; animation: fadeIn 0.3s ease; }
-    .screen.active { display: flex; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-
-    .menu { gap: 8px; max-width: 320px; margin-bottom: auto; }
-    
-    .btn { 
-      flex: 1; 
-      background: linear-gradient(180deg, rgba(20, 2, 6, 0.95), rgba(6, 1, 3, 0.98)); 
-      border: 1px solid #750813; 
-      border-left: 4px solid #ff2a3f; 
-      color: #ff4d61; 
-      font-family: inherit; 
-      font-size: .48rem; 
-      letter-spacing: 0.5px; 
-      padding: 14px 10px; 
-      text-align: center; 
-      cursor: pointer; 
-      transition: all 0.2s ease-out; 
-      box-shadow: 0 0 15px rgba(209, 17, 36, 0.15), inset 0 0 12px rgba(209, 17, 36, 0.1), inset 0 0 20px #000; 
-      clip-path: polygon(0 6px, 6px 0, calc(100% - 6px) 0, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0 calc(100% - 6px)); 
-      width: 100%; 
-      text-decoration: none; 
-      position: relative; 
-      display: flex; 
-      justify-content: center; 
-      align-items: center; 
-    }
-    .btn:hover { 
-      background: linear-gradient(180deg, rgba(40, 4, 12, 0.98), rgba(18, 2, 6, 1)); 
-      border-color: #ff2a3f; 
-      border-left-color: #ff001e; 
-      color: #fff; 
-      box-shadow: 0 0 25px rgba(255, 42, 63, 0.6), inset 0 0 16px rgba(255, 42, 63, 0.3), inset 0 0 25px #000; 
-      text-shadow: 0 0 8px #ff2a3f; 
-      transform: scale(1.02) translateX(2px); 
-      z-index: 2; 
-    }
-    .btn:active { 
-      transform: scale(0.98); 
-      box-shadow: 0 0 10px rgba(255, 42, 63, 0.4), inset 0 0 20px #000; 
-    }
-    
-    .subs { display: flex; flex-wrap: wrap; gap: 8px; overflow: hidden; max-height: 0; transition: max-height 0.3s ease; width: 100%; }
-    .subs.show { max-height: 120px; }
-    
-    .border-gb { border-color: #5a3d00; border-left-color: #fa3; color: #fa3; } 
-    .hover-gb:hover { background: linear-gradient(180deg, rgba(45, 30, 0, 0.95), rgba(15, 10, 0, 0.98)); border-color: #fa3; border-left-color: #ffd070; color: #fff; box-shadow: 0 0 20px rgba(255, 170, 51, 0.5), inset 0 0 14px rgba(255, 170, 51, 0.25); text-shadow: 0 0 8px #fa3; }
-    .border-gj { border-color: #123831; border-left-color: #2f7f6f; color: #45b39d; } 
-    .hover-gj:hover { background: linear-gradient(180deg, rgba(14, 45, 38, 0.95), rgba(5, 18, 15, 0.98)); border-color: #45b39d; border-left-color: #6ee6cb; color: #fff; box-shadow: 0 0 20px rgba(47, 127, 111, 0.5), inset 0 0 14px rgba(47, 127, 111, 0.25); text-shadow: 0 0 8px #45b39d; }
-    .border-sc { border-color: #383838; border-left-color: #888; color: #bbb; } 
-    .hover-sc:hover { background: linear-gradient(180deg, rgba(40, 40, 40, 0.95), rgba(15, 15, 15, 0.98)); border-color: #aaa; border-left-color: #fff; color: #fff; box-shadow: 0 0 20px rgba(170, 170, 170, 0.4), inset 0 0 14px rgba(170, 170, 170, 0.2); text-shadow: 0 0 8px #fff; }
-    
-    .text-red { color: #f34; text-shadow: 0 0 6px rgba(255,51,68,.5); }
-    .text-gold { color: #fa3; }
-
-    .arrow { font-size: .6rem; color: #ff3b4e; text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 8px; animation: bounce 1.8s infinite; margin-top: 20px; }
-    @keyframes bounce { 0%, 100% { transform: none; opacity: .5; } 50% { transform: translateY(6px); opacity: 1; } }
-
-    .card { background: linear-gradient(180deg, rgba(20,2,6,.96), rgba(6,1,3,.99)); border: 2px solid #8e101d; box-shadow: 0 0 25px rgba(209,17,36,.35), inset 0 0 18px rgba(209,17,36,.12), inset 0 0 35px #000; padding: 26px 20px; clip-path: polygon(0 12px, 12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px)); width: 100%; max-width: 660px; }
-    .card-wide { max-width: 900px; }
-
-    h1, h2 { color: #ff2a3f; display: flex; gap: 10px; align-items: center; }
-    h1 { font-size: .78rem; text-shadow: 0 0 10px rgba(255,42,63,.8); border-bottom: 2px solid #660a13; padding-bottom: 12px; margin-bottom: 18px; }
-    h1::before { content: "■"; color: #ff001e; font-size: .6rem; animation: blink 1.2s infinite steps(1); }
-    h2 { font-size: .62rem; margin-bottom: 14px; }
-    h2::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, #660a13, transparent); }
-    @keyframes blink { 50% { opacity: 0; } }
-
-    p { font-size: .56rem; line-height: 2.1; color: #ccc; margin-bottom: 22px; }
-    
-    .grid { display: grid; gap: 10px; }
-    .grid-info { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); margin-bottom: 24px; }
-    .grid-credits { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); margin-bottom: 24px; }
-    .grid-gallery { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 14px; padding: 12px; background: rgba(14,2,5,.6); border: 1px solid #3d050a; }
-
-    .box { background: rgba(30,2,8,.6); border: 1px solid #5a0910; padding: 8px 10px; font-size: .46rem; line-height: 1.6; }
-    .box span { color: #888; display: block; margin-bottom: 3px; }
-    .box b { color: #ff4d61; }
-    
-    .c-item { background: rgba(35,4,9,.45); padding: 10px 12px; border-left: 3px solid #750813; border-radius: 0 4px 4px 0; transition: .15s; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; }
-    .c-item:hover { transform: translateX(4px); border-color: #ff2a3f; background: rgba(55,6,14,.7); }
-    .c-item b { font-size: .54rem; }
-    .c-item i { font-size: .42rem; padding: 2px 6px; background: #140103; border: 1px solid #660a13; color: #ff8090; font-style: normal; }
-    .c-item i.m { border-color: #ff2a3f; color: #f34; box-shadow: 0 0 6px rgba(255,42,63,.4); }
-    .c-item span { width: 100%; color: #888; font-size: .48rem; line-height: 1.4; }
-
-    .c-owner { color: #f1c40f !important; text-shadow: 0 0 5px rgba(241,196,15,0.4); }
-    .c-coder { color: #3498db !important; text-shadow: 0 0 5px rgba(52,152,219,0.4); }
-    .c-artist { color: #2ecc71 !important; text-shadow: 0 0 5px rgba(46,204,113,0.4); }
-    .c-composer { color: #e74c3c !important; text-shadow: 0 0 5px rgba(231,76,60,0.4); }
-    .c-charter { color: #ed4245 !important; text-shadow: 0 0 5px rgba(237,66,69,0.4); }
-    .c-guest { color: #e67e22 !important; text-shadow: 0 0 5px rgba(230,126,34,0.4); }
-    .c-beta { color: #c27c0e !important; text-shadow: 0 0 5px rgba(194,124,14,0.4); }
-
-    .g-item { aspect-ratio: 1; border: 2px solid #5a0910; overflow: hidden; cursor: pointer; transition: 0.3s; background: #000; position: relative; }
-    .g-item::before { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 0.3rem; color: #555; z-index: 0; }
-    .g-item img { position: relative; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: 0.4s; filter: grayscale(30%) contrast(1.1); z-index: 1; }
-    .g-item img.loaded { opacity: 0.8; }
-    .g-item:hover { border-color: #f34; box-shadow: 0 0 15px rgba(255,51,68,.7); transform: scale(1.06) translateY(-4px); z-index: 5; }
-    .g-item:hover img.loaded { transform: scale(1.15); opacity: 1; filter: grayscale(0) contrast(1.2); }
-
-    #lightbox { position: fixed; inset: 0; background: rgba(5,0,2,.95); z-index: 1000; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: 0.3s; }
-    #lightbox.show { opacity: 1; pointer-events: auto; }
-    #lb-img { max-width: 90vw; max-height: 85vh; border: 4px solid #8e101d; box-shadow: 0 0 40px rgba(209,17,36,.5); object-fit: contain; }
-    .lb-close { position: absolute; top: 25px; right: 35px; font-size: 1.8rem; color: #f45; cursor: pointer; transition: 0.2s; }
-    .lb-close:hover { color: #fff; text-shadow: 0 0 15px #ff2a3f; transform: scale(1.1); }
-
-    .cl-wrap { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
-    .cl-head { width: 100%; display: flex; justify-content: space-between; align-items: center; background: rgba(11,2,4,.8); border: 1px solid #5a0910; color: #fff; padding: 14px 12px; cursor: pointer; font-family: inherit; transition: .2s; }
-    .cl-head:hover { background: rgba(142,16,29,.5); }
-    .cl-head.open { background: #8e101d; border-bottom: 1px solid #ff2a3f; }
-    .cl-head.open .cl-icn { transform: rotate(90deg); color: #fff; }
-    .cl-head.open .cl-ver, .cl-head.open .cl-date { color: #fff; text-shadow: none; }
-    
-    .cl-v-wrap { display: flex; align-items: center; gap: 10px; }
-    .cl-icn { color: #f34; font-size: .4rem; transition: 0.2s; }
-    .cl-ver { color: #f34; font-size: .55rem; font-weight: bold; text-shadow: 0 0 5px rgba(255,51,68,.4); }
-    .cl-date { color: #888; font-size: .42rem; }
-    
-    .cl-body { max-height: 0; overflow: hidden; transition: 0.3s ease; background: rgba(11,2,4,.8); border: 1px solid #5a0910; border-top: none; }
-    .cl-body.show { max-height: 1500px; }
-    .cl-inner { padding: 16px 12px 16px 26px; }
-    .cl-inner p { font-size: .46rem; color: #aaa; font-style: italic; border-left: 2px solid #5a0910; padding-left: 10px; margin-bottom: 16px; line-height: 1.6; }
-    
-    .cl-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 0; }
-    .cl-item { background: none; border: none; padding: 0; display: flex; align-items: flex-start; gap: 8px; font-size: .48rem; color: #ccc; line-height: 1.6; }
-    .cl-item:hover { transform: none; background: none; border: none; }
-
-    .t-adj { color: #4caf50; } .t-over { color: #f44336; } .t-bug { color: #e53935; }
-    .t-add { color: #64b5f6; } .t-opt { color: #f06292; } .t-upd { color: #999; }
-
-    .btn-back { 
-      background: linear-gradient(180deg, rgba(30, 3, 8, 0.95), rgba(10, 1, 3, 0.98)); 
-      border: 1px solid #750813; 
-      border-left: 4px solid #f45; 
-      color: #ff4d61; 
-      padding: 13px; 
-      margin-top: 14px; 
-      font-size: .5rem; 
-      width: 100%; 
-      transition: 0.2s ease-out; 
-    }
-    .btn-back:hover { 
-      background: linear-gradient(180deg, rgba(55, 6, 14, 0.98), rgba(20, 2, 6, 1)); 
-      border-color: #ff2a3f; 
-      border-left-color: #ff001e; 
-      color: #fff; 
-      box-shadow: 0 0 25px rgba(255, 42, 63, 0.7), inset 0 0 15px rgba(255, 42, 63, 0.35); 
-      text-shadow: 0 0 8px #ff2a3f; 
-      transform: scale(1.02) translateX(2px); 
-    }
-  </style>
+  <link rel="stylesheet" type="text/css" href="assets/css/style.css">
+  <script src="assets/js/script.js" defer></script>
 </head>
 <body>
   <div id="bg"></div>
-  <div id="lightbox" onclick="this.classList.remove('show'); setTimeout(() => document.getElementById('lb-img').src='', 300)">
-    <span class="lb-close">&times;</span><img id="lb-img" src="">
+  <div id="lightbox" onclick="closeLightbox()">
+    <span class="lb-close">&times;</span>
+    <img id="lb-img" src="" alt="Gallery full preview">
   </div>
-  
-  <section id="top">
-    <div class="logo">
-      <img class="ring" src="https://raw.githubusercontent.com/Funkoff-Team/Rings-Of-Hell-Source-Code/main/content/RingsOfBallz/images/menus/titlemenu/verylogo-new.png">
-      <img class="let" style="z-index:3" src="https://raw.githubusercontent.com/Funkoff-Team/Rings-Of-Hell-Source-Code/main/content/RingsOfBallz/images/menus/titlemenu/R.png">
-      <img class="let" style="z-index:4" src="https://raw.githubusercontent.com/Funkoff-Team/Rings-Of-Hell-Source-Code/main/content/RingsOfBallz/images/menus/titlemenu/O.png">
-      <img class="let" style="z-index:5" src="https://raw.githubusercontent.com/Funkoff-Team/Rings-Of-Hell-Source-Code/main/content/RingsOfBallz/images/menus/titlemenu/H.png">
-    </div>
 
-    <div id="view-main" class="screen menu active">
-      <button class="btn" onclick="document.getElementById('subs').classList.toggle('show')">Download</button>
-      <div id="subs" class="subs">
-        <a href="https://gamebanana.com/mods/504178" target="_blank" class="btn border-gb hover-gb">Gamebanana</a>
-        <a href="https://gamejolt.com/games/ringsofhell/904021" target="_blank" class="btn border-gj hover-gj">Gamejolt</a>
-        <a href="https://github.com/Funkoff-Team/Rings-Of-Hell-Source-Code" target="_blank" class="btn border-sc hover-sc">Source Code</a>
+  <main>
+    <section id="top">
+      <header class="site-header">
+        <a href="#info" class="logo-link" title="Jump to Mod Information">
+          <div class="logo">
+            <img class="ring" src="https://raw.githubusercontent.com/Funkoff-Team/Rings-Of-Hell-Source-Code/main/content/RingsOfBallz/images/menus/titlemenu/verylogo-new.png" alt="Rings Of Hell Golden Ring">
+            <img class="let" style="z-index:3" src="https://raw.githubusercontent.com/Funkoff-Team/Rings-Of-Hell-Source-Code/main/content/RingsOfBallz/images/menus/titlemenu/R.png" alt="Letter R">
+            <img class="let" style="z-index:4" src="https://raw.githubusercontent.com/Funkoff-Team/Rings-Of-Hell-Source-Code/main/content/RingsOfBallz/images/menus/titlemenu/O.png" alt="Letter O">
+            <img class="let" style="z-index:5" src="https://raw.githubusercontent.com/Funkoff-Team/Rings-Of-Hell-Source-Code/main/content/RingsOfBallz/images/menus/titlemenu/H.png" alt="Letter H">
+          </div>
+        </a>
+      </header>
+
+      <nav id="view-main" class="screen menu active" aria-label="Primary Mod Navigation">
+        <button type="button" class="btn" onclick="toggleDownloads()">Download</button>
+        <div id="subs" class="subs">
+          <a href="https://gamebanana.com/mods/504178" target="_blank" rel="noopener noreferrer" class="btn border-gb hover-gb">Gamebanana</a>
+          <a href="https://gamejolt.com/games/ringsofhell/904021" target="_blank" rel="noopener noreferrer" class="btn border-gj hover-gj">Gamejolt</a>
+          <a href="https://github.com/Funkoff-Team/Rings-Of-Hell-Source-Code" target="_blank" rel="noopener noreferrer" class="btn border-sc hover-sc">Source Code</a>
+        </div>
+        <button type="button" class="btn" onclick="swapMenu('view-gallery')">Gallery</button>
+        <button type="button" class="btn" onclick="swapMenu('view-changelog')">Changelog</button>
+        <button type="button" class="btn" onclick="swapMenu('view-credits')">Credits</button>
+        <a href="#info" class="arrow"><span>INFO</span><span>▼</span></a>
+      </nav>
+
+      <div id="view-gallery" class="screen">
+        <div class="card card-wide">
+          <h1>ART GALLERY</h1>
+          <p>Explore concepts, unused things, and fan-art from <em>Rings Of Hell</em>.</p>
+          <div class="grid grid-gallery" id="g-con"></div>
+          <button type="button" class="btn btn-back" onclick="swapMenu('view-main')">▲ BACK TO MENU</button>
+        </div>
       </div>
-      <button class="btn" onclick="swapMenu('view-gallery')">Gallery</button>
-      <button class="btn" onclick="swapMenu('view-changelog')">Changelog</button>
-      <button class="btn" onclick="swapMenu('view-credits')">Credits</button>
-      <a href="#info" class="arrow"><span>INFO</span><span>▼</span></a>
-    </div>
 
-    <div id="view-gallery" class="screen">
+      <div id="view-credits" class="screen">
+        <div class="card card-wide">
+          <h1>TEAM CREDITS</h1>
+          <div class="toolbar">
+            <input type="search" id="credit-search" class="retro-input" placeholder="Search member or role..." oninput="filterCredits()">
+            <select id="credit-role" class="retro-select" onchange="filterCredits()">
+              <option value="all">All Roles</option>
+              <option value="c-owner">Owners / Co-Owners</option>
+              <option value="c-artist">Artists / Animators</option>
+              <option value="c-coder">Programmers</option>
+              <option value="c-charter">Charters</option>
+              <option value="c-composer">Composers</option>
+              <option value="c-beta">Beta Testers</option>
+              <option value="c-guest">Guests</option>
+            </select>
+            <button type="button" class="btn btn-sm" onclick="highlightOwners()">Highlight Leads</button>
+          </div>
+          <p class="status-line" id="credits-stats">Loading team roster...</p>
+          <div class="grid grid-credits" id="c-con"></div>
+          <button type="button" class="btn btn-back" onclick="swapMenu('view-main')">▲ BACK TO MENU</button>
+        </div>
+      </div>
+
+      <div id="view-changelog" class="screen">
+        <div class="card card-wide">
+          <h1>UPDATE HISTORY</h1>
+          <div class="toolbar">
+            <select id="log-filter" class="retro-select" onchange="filterLogs()">
+              <option value="all">All Change Types</option>
+              <option value="t-add">[Addition] / [Release]</option>
+              <option value="t-over">[Overhaul]</option>
+              <option value="t-adj">[Adjustment]</option>
+              <option value="t-bug">[Bugfix]</option>
+              <option value="t-opt">[Optimization]</option>
+            </select>
+            <button type="button" class="btn btn-sm" onclick="toggleAllLogs()">Expand / Collapse All</button>
+          </div>
+          <div class="cl-wrap" id="cl-con"></div>
+          <button type="button" class="btn btn-back" onclick="swapMenu('view-main')">▲ BACK TO MENU</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="info">
+      <article class="card card-wide">
+        <h1>MOD INFORMATION</h1>
+        <p>
+          <strong class="text-red">Rings Of Hell</strong> is a <b>Friday Night Funkin'</b> mod directed by
+          <strong class="text-gold">MaysLastPlay</strong> &amp; <strong class="text-gold">Funkoff Team</strong>.
+          Built on <ins>NightmareVision Engine</ins> (migrated from <s>CorruptCore</s>) in version
+          <b>v1.5<sup>2</sup></b> <small>(Chains Of Deceit)</small>, featuring <mark>custom mechanics</mark>,
+          original <u>EXE lore</u>, and 60<sub>FPS</sub> optimized pixel shaders.
+        </p>
+
+        <div class="layout-split clearfix">
+          <div class="layout-main">
+            <div class="grid grid-info">
+              <div class="box"><span>DEVELOPMENT</span><b>Funkoff Team</b></div>
+              <div class="box"><span>LEAD</span><b>MaysLastPlay</b></div>
+              <div class="box"><span>CATEGORY</span><b>Sonic.EXE Mods</b></div>
+            </div>
+
+            <h2 id="roster">Character Roster</h2>
+            <div class="grid grid-credits">
+              <div class="c-item"><b class="text-red">Sonic.eyx / Draenog</b> <i class="m">PROTAGONIST</i> <span>Created by Kaua16</span></div>
+              <div class="c-item"><b>2025x</b> <i>ORIGINAL</i> <span>Created by MaysLastPlay &amp; Avicazo</span></div>
+              <div class="c-item"><b>Draepostor</b> <i>ORIGINAL</i> <span>Created by MaysLastPlay</span></div>
+              <div class="c-item"><b>Mazin / Majin</b> <i>GUEST</i> <span>Created by SEGA</span></div>
+            </div>
+          </div>
+
+          <aside class="layout-aside box">
+            <h3>ENGINE &amp; BUILD</h3>
+            <p class="aside-text">
+              <b>Engine:</b> NightmareVision<br>
+              <b>Platforms:</b> Win / Linux / Mac<br>
+              <b>Latest:</b> v1.5.2 (Sep 2026)<br>
+              <b>Status:</b> <span class="text-red">Active</span>
+            </p>
+            <button type="button" class="btn btn-sm" id="scanline-btn" onclick="toggleScanlines()">Toggle CRT Scanlines</button>
+          </aside>
+        </div>
+
+        <h2 id="structure">Mod Structure &amp; Gameplay</h2>
+        <div class="structure-box box">
+          <ol type="I" start="1" class="nested-ol">
+            <li>
+              <strong>Core Game Modes</strong>
+              <ul class="nested-ul-square">
+                <li>
+                  <em>Story Mode Campaign</em>
+                  <ol type="a" class="nested-ol-alpha">
+                    <li>Main Act — Bloodnight Confrontation</li>
+                    <li>Chains Of Deceit Expansion</li>
+                    <li>Custom Warning &amp; Pause Menus</li>
+                  </ol>
+                </li>
+                <li>
+                  <em>Freeplay &amp; Bonus Tracks</em>
+                  <ul class="nested-ul-circle">
+                    <li>Infinite Torment</li>
+                    <li>Shadow Of Divinity</li>
+                    <li>Sussus Hillus</li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+            <li>
+              <strong>Technical &amp; Visual Features</strong>
+              <ul class="nested-ul-square">
+                <li>Reanimated GF &amp; Opponent Sprites</li>
+                <li>Multi-platform Builds (Windows, Linux, macOS)</li>
+                <li>Optimized Asset Pipeline</li>
+              </ul>
+            </li>
+          </ol>
+        </div>
+
+        <h2 id="tracklist">Songs &amp; Content Index</h2>
+        <div class="table-scroll">
+          <table class="retro-table">
+            <caption>Rings Of Hell — Complete Tracklist, Cast &amp; Build Archive</caption>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Track / Feature</th>
+                <th>Character / Focus</th>
+                <th>Version &amp; Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>01</td><td>Bloodnight</td><td>Sonic.eyx / Draenog</td><td>v1.0.0 / Overhauled v1.5.0</td></tr>
+              <tr><td>02</td><td>Infinite Torment</td><td>2025x</td><td>v1.5.0 / Chart Fixed v1.5.2</td></tr>
+              <tr><td>03</td><td>Shadow Of Divinity</td><td>Draenog / Ensemble</td><td>v1.5.0</td></tr>
+              <tr><td>04</td><td>Sussus Hillus</td><td>Draepostor</td><td>v1.0.0 / Overhauled v1.5.0</td></tr>
+              <tr><td>05</td><td>Endless / Encore</td><td>Mazin / Majin</td><td>v1.5.0</td></tr>
+              <tr><td>06</td><td>Title Screen Sequence</td><td>Logo &amp; Ring FX</td><td>v1.5.0</td></tr>
+              <tr><td>07</td><td>Story Mode Hub</td><td>Campaign Progression</td><td>v1.5.0</td></tr>
+              <tr><td>08</td><td>Freeplay Stage Select</td><td>Bloodnight Backdrop</td><td>v1.5.0</td></tr>
+              <tr><td>09</td><td>Custom Warning Menu</td><td>Toggleable Intro</td><td>v1.5.0</td></tr>
+              <tr><td>10</td><td>Custom Pause Menu</td><td>In-Game Overlay</td><td>v1.5.0 / Fixed v1.5.2</td></tr>
+              <tr><td>11</td><td>Credits Menu</td><td>Funkoff Team Roster</td><td>v1.5.0 / Updated v1.5.2</td></tr>
+              <tr><td>12</td><td>GF Sprite Reanimation</td><td>Girlfriend</td><td>v1.5.2</td></tr>
+              <tr><td>13</td><td>2025x Sprite Set</td><td>2025x</td><td>v1.5.0</td></tr>
+              <tr><td>14</td><td>Majin Sprite Set</td><td>Mazin / Majin</td><td>v1.5.0</td></tr>
+              <tr><td>15</td><td>NightmareVision Core</td><td>Engine Migration</td><td>v1.5.0 / Updated v1.5.2</td></tr>
+              <tr><td>16</td><td>Windows x64 Build</td><td>Primary Release</td><td>Stable</td></tr>
+              <tr><td>17</td><td>Linux Native Build</td><td>Batch 2 Support</td><td>v1.5.0</td></tr>
+              <tr><td>18</td><td>macOS Build</td><td>Experimental Port</td><td>v1.5.0</td></tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colspan="3">Total Indexed Tracks, Characters &amp; Builds</td>
+                <td><b>18 Entries</b></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <section id="feedback">
       <div class="card card-wide">
-        <h1>ART GALLERY</h1>
-        <p>Explore concepts, unused things, and fan-art from Rings Of Hell.</p>
-        <div class="grid grid-gallery" id="g-con"></div>
-        <button class="btn btn-back" onclick="swapMenu('view-main')">▲ BACK TO MENU</button>
+        <h1>PLAYER FEEDBACK &amp; BUG REPORT</h1>
+        <p>Submit your score, report an issue, or tell <strong>Funkoff Team</strong> which character is your favorite.</p>
+
+        <form id="mod-feedback-form" action="#feedback" method="post" onsubmit="handleFeedbackSubmit(event)" onreset="handleFeedbackReset()">
+          <fieldset class="retro-fieldset">
+            <legend>Player Profile</legend>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="player-name">Nickname / Handle *</label>
+                <input type="text" id="player-name" name="player-name" class="retro-input" placeholder="e.g. Boyfriend_99" maxlength="32" required>
+              </div>
+              <div class="form-group">
+                <label for="player-email">Contact Email *</label>
+                <input type="email" id="player-email" name="player-email" class="retro-input" placeholder="player@example.com" required>
+              </div>
+              <div class="form-group">
+                <label for="play-date">Date Played</label>
+                <input type="date" id="play-date" name="play-date" class="retro-input" min="2024-05-04" max="2026-12-31">
+              </div>
+              <div class="form-group">
+                <label for="misses-count">Best Miss Count (0–100)</label>
+                <input type="number" id="misses-count" name="misses-count" class="retro-input" min="0" max="100" step="1" value="0">
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="retro-fieldset">
+            <legend>Build &amp; Favorite Characters</legend>
+            <div class="form-grid">
+              <div class="form-group">
+                <span class="group-title">Platform Used:</span>
+                <label class="inline-opt"><input type="radio" name="platform" value="Windows" checked> Windows</label>
+                <label class="inline-opt"><input type="radio" name="platform" value="Linux"> Linux</label>
+                <label class="inline-opt"><input type="radio" name="platform" value="macOS"> macOS</label>
+              </div>
+
+              <div class="form-group">
+                <span class="group-title">Favorite Characters:</span>
+                <label class="inline-opt"><input type="checkbox" name="fav_char" value="Sonic.eyx" checked> Sonic.eyx</label>
+                <label class="inline-opt"><input type="checkbox" name="fav_char" value="2025x"> 2025x</label>
+                <label class="inline-opt"><input type="checkbox" name="fav_char" value="Draepostor"> Draepostor</label>
+                <label class="inline-opt"><input type="checkbox" name="fav_char" value="Majin"> Majin</label>
+              </div>
+
+              <div class="form-group">
+                <label for="fav-song">Favorite Song</label>
+                <select id="fav-song" name="fav-song" class="retro-select">
+                  <option value="Bloodnight">Bloodnight</option>
+                  <option value="Infinite Torment" selected>Infinite Torment</option>
+                  <option value="Shadow Of Divinity">Shadow Of Divinity</option>
+                  <option value="Sussus Hillus">Sussus Hillus</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="build-version">Build Version</label>
+                <input list="version-list" id="build-version" name="build-version" class="retro-input" placeholder="Select or type version...">
+                <datalist id="version-list">
+                  <option value="v1.5.2 (Chains Of Deceit Bugfix)">
+                  <option value="v1.5.0 (Chains Of Deceit Update)">
+                  <option value="v1.0.0 (Initial Release)">
+                </datalist>
+              </div>
+
+              <div class="form-group">
+                <label for="mod-rating">Mod Rating: <span id="rating-val" class="text-gold">10</span>/10</label>
+                <input type="range" id="mod-rating" name="mod-rating" min="1" max="10" step="1" value="10" oninput="document.getElementById('rating-val').textContent = this.value">
+              </div>
+
+              <div class="form-group">
+                <label for="hud-color">Preferred Ring Glow Color</label>
+                <input type="color" id="hud-color" name="hud-color" value="#ff2a3f" class="retro-color">
+              </div>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="feedback-msg">Comments or Bug Description</label>
+              <textarea id="feedback-msg" name="feedback-msg" rows="3" cols="40" class="retro-textarea" placeholder="Write your thoughts on v1.5.2..."></textarea>
+            </div>
+          </fieldset>
+
+          <div class="form-actions">
+            <input type="submit" value="SEND FEEDBACK" class="btn">
+            <input type="reset" value="RESET FORM" class="btn btn-back">
+          </div>
+        </form>
+
+        <div id="feedback-output" class="box feedback-result" aria-live="polite">
+          <span>STATUS</span><b>Awaiting player submission...</b>
+        </div>
       </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="#top">Top ↑</a> |
+      <a href="#info">Mod Info</a> |
+      <a href="#roster">Roster</a> |
+      <a href="#tracklist">Tracklist</a> |
+      <a href="#feedback">Feedback</a>
     </div>
-
-    <div id="view-credits" class="screen">
-      <div class="card card-wide">
-        <h1>TEAM CREDITS</h1>
-        <div class="grid grid-credits" id="c-con"></div>
-        <button class="btn btn-back" onclick="swapMenu('view-main')">▲ BACK TO MENU</button>
-      </div>
-    </div>
-
-    <div id="view-changelog" class="screen">
-      <div class="card card-wide">
-        <h1>UPDATE HISTORY</h1>
-        <div class="cl-wrap" id="cl-con"></div>
-        <button class="btn btn-back" onclick="swapMenu('view-main')">▲ BACK TO MENU</button>
-      </div>
-    </div>
-  </section>
-
-  <section id="info">
-    <div class="card">
-      <h1>MOD INFORMATION</h1>
-      <p><span class="text-red">Rings Of Hell</span> is a FNF mod by <span class="text-gold">MaysLastPlay</span> & <span class="text-gold">Funkoff Team</span>.</p>
-      
-      <div class="grid grid-info">
-        <div class="box"><span>DEVELOPMENT</span><b>Funkoff Team</b></div>
-        <div class="box"><span>LEAD</span><b>MaysLastPlay</b></div>
-        <div class="box"><span>CATEGORY</span><b>Sonic.EXE Mods</b></div>
-      </div>
-      
-      <h2>Character Roster</h2>
-      <div class="grid grid-credits">
-        <div class="c-item"><b class="text-red">Sonic.eyx / Draenog</b> <i class="m">PROTAGONIST</i> <span>Created by Kaua16</span></div>
-        <div class="c-item"><b>2025x</b> <i>ORIGINAL</i> <span>Created by MaysLastPlay & Avicazo</span></div>
-        <div class="c-item"><b>Draepostor</b> <i>ORIGINAL</i> <span>Created by MaysLastPlay</span></div>
-        <div class="c-item"><b>Mazin / Majin</b> <i>GUEST</i> <span>Created by SEGA</span></div>
-      </div>
-    </div>
-  </section>
-
-  <script>
-    function swapMenu(id) {
-      document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
-      document.getElementById(id).classList.add('active');
-    }
-    
-    function showImg(src) {
-      document.getElementById('lb-img').src = src;
-      document.getElementById('lightbox').classList.add('show');
-    }
-
-    onscroll = () => document.getElementById('bg').style.opacity = Math.max(0, 1 - scrollY / (innerHeight * 0.7));
-
-    async function loadGallery() {
-      const container = document.getElementById('g-con');
-      try {
-        const res = await fetch("https://api.github.com/repos/Funkoff-Team/ringsofhell/contents/assets/gallery");
-        const files = await res.json();
-        
-        let galleryImages = '';
-        files.forEach(file => {
-          if (file.type === 'file' && file.name.match(/\.(png|jpg|jpeg|gif)$/i)) {
-            galleryImages += `
-              <div class="g-item" onclick="showImg('${file.download_url}')">
-                <img src="${file.download_url}" loading="lazy" onload="this.classList.add('loaded')" onerror="this.style.display='none'">
-              </div>`;
-          }
-        });
-        container.innerHTML = galleryImages;
-      } catch (err) {
-        container.innerHTML = `<p>Failed to load gallery. Make sure repo is public.</p>`;
-      }
-    }
-    loadGallery();
-    
-    const credits = [
-      {n:"MaysLastPlay", r:"Main Owner, Artist, Lead Programmer", c:"c-owner"},
-      {n:"EduMakesStuff (Inski)", r:"Owner, Lead Artist, Animator", c:"c-owner"},
-      {n:"Cherrinum", r:"Co-Owner, Charter", c:"c-owner"},
-      {n:"Starszinark", r:"Co-Owner, Lead Charter", c:"c-owner"},
-      {n:"the Gosha", r:"Lead Artist, Animator, Voice Actor", c:"c-artist"},
-      {n:"Lakris", r:"Artist", c:"c-artist"},
-      {n:"Steven", r:"Artist, Animator", c:"c-artist"},
-      {n:"Caũa G. 546", r:"Artist", c:"c-artist"},
-      {n:"HyperDream", r:"Artist", c:"c-artist"},
-      {n:"Hatboy-Art", r:"Artist", c:"c-artist"},
-      {n:"Xenz", r:"Artist, Animator, Charter", c:"c-artist"},
-      {n:"Moxie-coder", r:"Lead Programmer", c:"c-coder"},
-      {n:"JustX", r:"Programmer", c:"c-coder"},
-      {n:"LJeno", r:"Programmer, Composer", c:"c-coder"},
-      {n:"Inakuro", r:"Programmer", c:"c-coder"},
-      {n:"LumixX", r:"Programmer", c:"c-coder"},
-      {n:"deh4nk", r:"Charter", c:"c-charter"},
-      {n:"Obscuryth", r:"Charter", c:"c-charter"},
-      {n:"Godexely", r:"Composer", c:"c-composer"},
-      {n:"A.K", r:"Composer", c:"c-composer"},
-      {n:"Grimbean", r:"Lead Composer, VA", c:"c-composer"},
-      {n:"Hectuah", r:"Lead Composer", c:"c-composer"},
-      {n:"jayqew2yt", r:"Composer", c:"c-composer"},
-      {n:"Waeavy", r:"Beta Tester", c:"c-beta"},
-      {n:"Elithios", r:"Interweb Guests", c:"c-guest"},
-      {n:"Ruisna", r:"Interweb Guests", c:"c-guest"},
-      {n:"NMV Team", r:"NightmareVision Engine", c:""},
-    ];
-
-  const logs = [
-      {
-        v:"v1.5.2 (Chains Of Deceit Bugfix)", d:"September 6, 2026", 
-        m:"Hello there, we fixed some bugs that occured in the mod after the initial update release and heard that some chars would need to be reanimated. We'll continue to strive to improve and we thank everyone for playing the mod and showing your support. - MaysLastPlay & Funkoff Team", 
-        i:[
-          {t:"[Adjustment]", c:"t-adj", s:"Reorganized Assets of mod"},
-          {t:"[Adjustment]", c:"t-adj", s:"Updated Credits Menu"},
-          {t:"[Overhaul]", c:"t-over", s:"Updated Infinite Torment Chart"},
-          {t:"[Bugfix]", c:"t-bug", s:"Fixed Bug with Infinite Torment notes"},
-          {t:"[Bugfix]", c:"t-bug", s:"Fixed Pause Menu"},
-          {t:"[Overhaul]", c:"t-over", s:"Reanimated GF Sprite"},
-          {t:"[Update]", c:"t-upd", s:"Updated NightmareVision to it's latest changes"}
-        ]
-      },
-      {
-        v:"v1.5.0 (Chains Of Deceit Update)", d:"September 4, 2026", 
-        m:"Hi there! Sorry for taking too long with this update, we had to remaster a lot of stuff and recode mod entirely, it took us more than we expected, anyways enjoy the update! This Update comes in 2 Batches:", 
-        i:[
-          {t:"[Addition]", c:"t-add", s:"New Character - 2025X"},
-          {t:"[Addition]", c:"t-add", s:"New Character - Majin"},
-          {t:"[Addition]", c:"t-add", s:"New Songs: Infinite Torment, Shadow Of Divinity"},
-          {t:"[Overhaul]", c:"t-over", s:"Updated Bloodnight Song"},
-          {t:"[Overhaul]", c:"t-over", s:"Updated Sussus Hillus Song"},
-          {t:"[Overhaul]", c:"t-over", s:"Updated Freeplay, Title, Story Mode, Credits Menus"},
-          {t:"[Optimization]", c:"t-opt", s:"Optimized All Mod Assets"},
-          {t:"[Overhaul]", c:"t-over", s:"Switched to NightmareVision Engine"},
-          {t:"[Addition]", c:"t-add", s:"Linux, Mac (Experimental | comes in batch 2) Support"},
-          {t:"[Overhaul]", c:"t-over", s:"New Warning Menu"},
-          {t:"[Overhaul]", c:"t-over", s:"New Pause Menu"},
-          {t:"[Addition]", c:"t-add", s:"Option To Disable Warning Menu"},
-          {t:"[Improvement]", c:"t-imp", s:"Improved Stability Of Mod"}
-        ]
-      },
-      {
-        v:"v1.0.0 (Initial Release)", d:"May 4, 2024", 
-        i:[
-          {t:"[Release]", c:"t-add", s:"Initial Release of Rings Of Hell!"},
-          {t:"[Content]", c:"t-add", s:"Includes: Sonic.eyx and Draepostor"}
-        ]
-      }
-    ];
-
-    document.getElementById('c-con').innerHTML = credits.map(c => `<div class="c-item"><b class="${c.c||''}">${c.n}</b><span>${c.r}</span></div>`).join('');
-    
-    document.getElementById('cl-con').innerHTML = logs.map(l => `
-      <div>
-        <button class="cl-head" onclick="this.classList.toggle('open'); this.nextElementSibling.classList.toggle('show')">
-          <div class="cl-v-wrap"><span class="cl-icn">▶</span><span class="cl-ver">${l.v}</span></div><span class="cl-date">${l.d}</span>
-        </button>
-        <div class="cl-body"><div class="cl-inner">
-          ${l.m ? `<p>"${l.m}"</p>` : ''}
-          <ul class="cl-list">
-            ${l.i.map(li => `<li class="cl-item"><b class="${li.c}">${li.t}</b> ${li.s}</li>`).join('')}
-          </ul>
-        </div></div>
-      </div>`).join('');
-  </script>
+    <p><small>&copy; 2024–2026 Funkoff Team &amp; MaysLastPlay. Friday Night Funkin': Rings Of Hell.</small></p>
+  </footer>
 </body>
 </html>
