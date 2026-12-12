@@ -163,6 +163,7 @@ sub { bottom: -0.2em; }
 .c-charter { color: #ed4245 !important; text-shadow: 0 0 5px rgba(237,66,69,0.4); }
 .c-guest { color: #e67e22 !important; text-shadow: 0 0 5px rgba(230,126,34,0.4); }
 .c-beta { color: #c27c0e !important; text-shadow: 0 0 5px rgba(194,124,14,0.4); }
+.c-va { color: #9b59b6 !important; text-shadow: 0 0 5px rgba(155,89,182,0.4); }
 
 .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; align-items: stretch; }
 
